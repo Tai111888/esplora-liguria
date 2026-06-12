@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esplora Liguria</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="new_list.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div id="link-localita" class="nav-link" onclick="cambiaSezione('localita')">Esplora Località</div>
+    <div id="link-esperienze" class="nav-link attivo" onclick="cambiaSezione('esperienze')">Esperienze</div>
+  </nav>
+
+  <div class="contenitore">
+
+    <div id="sezione-localita" class="sezione">
+      <h1>Scopri le Località della Liguria</h1>
+      <p>Su PC passa il mouse sopra le lettere. Su smartphone tocca una lettera per aprire l'elenco.</p>
+      
+      <div class="regione-localita-container">
+        <ul class="lista-lettere-principale" role="menu">
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+               A <span class="badge-conteggio">(5 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#">Alassio</a></li>
+              <li><a href="#">Albenga</a></li>
+              <li><a href="#">Albissole</a></li>
+              <li><a href="#">Andora</a></li>
+              <li><a href="#">Arenzano e Cogoleto</a></li>
+            </ul>
+          </li>
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+               B <span class="badge-conteggio">(5 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#">Badalucco</a></li>
+              <li><a href="#">Bergeggi</a></li>
+              <li><a href="#">Bocca di Magra, Ameglia</a></li>
+              <li><a href="#">Bordighera</a></li>
+              <li><a href="#">Brugnato - Pignone</a></li>
+            </ul>
+          </li>
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera C <span class="badge-conteggio">(6 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#">Cairo Montenotte e Val Bormida</a></li>
+              <li><a href="#">Castelnuovo Magra</a></li>
+              <li><a href="#">Castelvecchio di R.B. e Valle Arroscia</a></li>
+              <li><a href="#">Celle</a></li>
+              <li><a href="#">Cervo</a></li>
+              <li><a href="#">Chiavari</a></li>
+            </ul>
+          </li>
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera D <span class="badge-conteggio">(3 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#">Diano Marina</a></li>
+              <li><a href="#">Dolceacqua e Val Nervia</a></li>
+              <li><a href="#">Dolcedo e Valli dell'Olio</a></li>
+            </ul>
+          </li>
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera F <span class="badge-conteggio">(1 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#">Finale Ligure e Finalborgo</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="sezione-esperienze" class="sezione attiva">
+      <h1>Cerca le tue Esperienze</h1>
+
+      <form class="barra-filtri" id="modulo-filtri" action="https://formspree.io/f/mwvjrywd" method="POST">
+        
+        <div class="gruppo-filtro">
+          <label>Località</label>
+          <div class="regione-localita-container" id="dropdown-filtro-contenitore">
+            
+            <button type="button" id="selettore-localita-dropdown" class="select-standard-finto">
+              <span id="testo-paese-selezionato">Scegli una località...</span>
+              <span class="freccia-segno">▼</span>
+            </button>
+
+            <input type="hidden" id="input-localita-valore" name="localita" value="">
+
+            <ul class="lista-lettere-principale" role="menu" id="menu-localita-filtro" style="display: none; position: absolute; z-index: 99; width: 100%;">
+              <li class="voce-lettera" role="none">
+                <button type="button" class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                  Lettera A <span class="badge-conteggio">(5)</span> <span class="icona-stato">▸</span>
+                </button>
+                <ul class="menu-localita-accanto" role="menu">
+                  <li><button type="button" class="btn-scelta-paese" data-value="Alassio">Alassio</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Albenga">Albenga</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Albissole">Albissole</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Andora">Andora</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Arenzano e Cogoleto">Arenzano e Cogoleto</button></li>
+                </ul>
+              </li>
+              <li class="voce-lettera" role="none">
+                <button type="button" class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                  Lettera B <span class="badge-conteggio">(5)</span> <span class="icona-stato">▸</span>
+                </button>
+                <ul class="menu-localita-accanto" role="menu">
+                  <li><button type="button" class="btn-scelta-paese" data-value="Badalucco">Badalucco</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Bergeggi">Bergeggi</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Bocca di Magra, Ameglia">Bocca di Magra, Ameglia</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Bordighera">Bordighera</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Brugnato - Pignone">Brugnato - Pignone</button></li>
+                </ul>
+              </li>
+              <li class="voce-lettera" role="none">
+                <button type="button" class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                  Lettera C <span class="badge-conteggio">(6)</span> <span class="icona-stato">▸</span>
+                </button>
+                <ul class="menu-localita-accanto" role="menu">
+                  <li><button type="button" class="btn-scelta-paese" data-value="Cairo Montenotte e Val Bormida">Cairo Montenotte e Val Bormida</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Castelnuovo Magra">Castelnuovo Magra</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Castelvecchio di R.B. e Valle Arroscia">Castelvecchio di R.B. e Valle Arroscia</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Celle">Celle</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Cervo">Cervo</button></li>
+                  <li><button type="button" class="btn-scelta-paese" data-value="Chiavari">Chiavari</button></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="gruppo-filtro">
+          <label for="email">La tua Email</label>
+          <input type="email" id="email" name="email" required placeholder="Inserisci la mail">
+        </div>
+
+        <div class="gruppo-filtro">
+          <label for="messaggio">Messaggio o Note</label>
+          <textarea id="messaggio" name="messaggio" required placeholder="Scrivi qui..."></textarea>
+        </div>
+
+        <button type="submit" id="pulsante-invia">Invia Dati</button>
+
+        <p id="status" style="margin-top: 10px; font-weight: bold; width: 100%;"></p>
+
+      </form>
+    </div>
+
+  </div>
+
+  <script src="new_list.js"></script>
+</body>
+</html>

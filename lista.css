@@ -1,0 +1,250 @@
+/* --- STILE GENERALE --- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f7f6;
+  color: #333;
+}
+
+/* --- BARRA DI NAVIGAZIONE --- */
+.navbar {
+  background-color: #e67e22;
+  padding: 15px 30px;
+  display: flex;
+  gap: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.nav-link:hover, .nav-link.attivo {
+  background-color: #d35400;
+}
+
+/* --- CONTENUTO PRINCIPALE --- */
+.contenitore {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+.sezione {
+  display: none;
+}
+.sezione.attiva {
+  display: block;
+}
+h1 {
+  color: #d35400;
+  margin-bottom: 20px;
+}
+
+/* --- LISTA ALFABETICA COMPONENTE --- */
+.regione-localita-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 340px;
+}
+.lista-lettere-principale {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+.voce-lettera {
+  position: relative;
+  border-bottom: 1px solid #eee;
+}
+.voce-lettera:last-child { border-bottom: none; }
+.bottone-lettera {
+  width: 100%;
+  padding: 14px 18px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #333;
+}
+.badge-conteggio {
+  font-size: 13px;
+  color: #777;
+}
+
+.menu-localita-accanto {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: #fff;
+}
+.menu-localita-accanto a {
+  display: block;
+  padding: 12px 18px;
+  color: #333;
+  text-decoration: none;
+  font-size: 15px;
+  border-bottom: 1px solid #f9f9f9;
+}
+.menu-localita-accanto a:hover {
+  background-color: #f1f1f1;
+  color: #d35400;
+}
+
+/* --- VERSIONE PC DESKTOP (Apertura di lato) --- */
+@media (min-width: 769px) {
+  .voce-lettera:hover .bottone-lettera, .bottone-lettera:focus {
+    background-color: #e67e22;
+    color: #fff;
+  }
+  .voce-lettera:hover .badge-conteggio { color: #eee; }
+  
+  .menu-localita-accanto {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 340px;
+    border: 1px solid #ccc;
+    box-shadow: 4px 2px 8px rgba(0,0,0,0.1);
+    z-index: 10;
+    border-radius: 0 4px 4px 4px;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  .voce-lettera:hover .menu-localita-accanto {
+    display: block;
+  }
+}
+
+/* --- VERSIONE SMARTPHONE MOBILE (Fisarmonica in basso) --- */
+@media (max-width: 768px) {
+  .regione-localita-container {
+    max-width: 100%;
+  }
+  .menu-localita-accanto {
+    display: none;
+    background-color: #fafafa;
+    padding-left: 15px;
+    border-top: 1px solid #eee;
+  }
+  .bottone-lettera.attivo {
+    background-color: #f39c12;
+    color: white;
+  }
+  .bottone-lettera.attivo .badge-conteggio {
+    color: white;
+  }
+  .navbar {
+    padding: 10px;
+    justify-content: space-around;
+  }
+  .barra-filtri {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gruppo-filtro select, .gruppo-filtro input {
+    min-width: 100%;
+  }
+}
+
+/* --- BARRA FILTRI ESPERIENZE --- */
+.barra-filtri {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: flex-end;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.gruppo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.gruppo-filtro label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #555;
+}
+.gruppo-filtro select, .gruppo-filtro input {
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 250px;
+}
+.btn-filtra {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 11px 25px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-filtra:hover { background-color: #218838; }
+
+/* GRID SCHEDE */
+.griglia-esperienze {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+.scheda-esperienza {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.scheda-esperienza h3 {
+  margin-top: 0;
+  color: #d35400;
+}
+.info-tag {
+  font-size: 13px;
+  background-color: #fdf2e9;
+  color: #d35400;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 5px;
+}
+.prezzo-tag {
+  font-size: 18px;
+  font-weight: bold;
+  color: #28a745;
+  margin-top: 15px;
+  text-align: right;
+}
+.nessun-risultato {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #777;
+  font-size: 16px;
+  padding: 30px;
+}
