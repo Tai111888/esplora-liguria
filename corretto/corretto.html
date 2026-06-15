@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turismo Liguria - Portale Località ed Esperienze</title>
+  <link rel="stylesheet" href="corretto.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div id="link-localita" class="nav-link attivo" onclick="cambiaSezione('localita')">Esplora Località</div>
+    <div id="link-esperienze" class="nav-link" onclick="cambiaSezione('esperienze')">Esperienze</div>
+  </nav>
+
+  <div class="contenitore">
+
+    <div id="sezione-localita" class="sezione attiva">
+      <h1>Scopri le Località della Liguria</h1>
+      <p>Su PC passa il mouse sopra le lettere. Su smartphone tocca una lettera per aprire l'elenco.</p>
+      
+      <div class="regione-localita-container">
+        <ul class="lista-lettere-principale" role="menu">
+          
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera A <span class="badge-conteggio">(5 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Alassio')">Alassio</a></li>
+              <li><a href="#" onclick="collegaLocalita('Albenga')">Albenga</a></li>
+              <li><a href="#" onclick="collegaLocalita('Albissole')">Albissole</a></li>
+              <li><a href="#" onclick="collegaLocalita('Andora')">Andora</a></li>
+              <li><a href="#" onclick="collegaLocalita('Arenzano e Cogoleto')">Arenzano e Cogoleto</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera B <span class="badge-conteggio">(5 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Badalucco')">Badalucco</a></li>
+              <li><a href="#" onclick="collegaLocalita('Bergeggi')">Bergeggi</a></li>
+              <li><a href="#" onclick="collegaLocalita('Bocca di Magra, Ameglia')">Bocca di Magra, Ameglia</a></li>
+              <li><a href="#" onclick="collegaLocalita('Bordighera')">Bordighera</a></li>
+              <li><a href="#" onclick="collegaLocalita('Brugnato - Pignone')">Brugnato - Pignone</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera C <span class="badge-conteggio">(6 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Cairo Montenotte e Val Bormida')">Cairo Montenotte e Val Bormida</a></li>
+              <li><a href="#" onclick="collegaLocalita('Castelnuovo Magra')">Castelnuovo Magra</a></li>
+              <li><a href="#" onclick="collegaLocalita('Castelvecchio di R.B. e Valle Arroscia')">Castelvecchio di R.B. e Valle Arroscia</a></li>
+              <li><a href="#" onclick="collegaLocalita('Celle')">Celle</a></li>
+              <li><a href="#" onclick="collegaLocalita('Cervo')">Cervo</a></li>
+              <li><a href="#" onclick="collegaLocalita('Chiavari')">Chiavari</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera D <span class="badge-conteggio">(3 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Diano Marina')">Diano Marina</a></li>
+              <li><a href="#" onclick="collegaLocalita('Dolceacqua e Val Nervia')">Dolceacqua e Val Nervia</a></li>
+              <li><a href="#" onclick="collegaLocalita('Dolcedo e Valli dell\'Olio')">Dolcedo e Valli dell'Olio</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera F <span class="badge-conteggio">(1 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Finale Ligure e Finalborgo')">Finale Ligure e Finalborgo</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera G <span class="badge-conteggio">(4 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Genova Città')">Genova Città</a></li>
+              <li><a href="#" onclick="collegaLocalita('Golfo Paradiso - Bogliasco, Pieve, Sori, Recco')">Golfo Paradiso - Bogliasco, Pieve, Sori, Recco</a></li>
+              <li><a href="#" onclick="collegaLocalita('Golfo Paradiso - Camogli')">Golfo Paradiso - Camogli</a></li>
+              <li><a href="#" onclick="collegaLocalita('Golfo Paradiso - San Fruttuoso di Camogli')">Golfo Paradiso - San Fruttuoso di Camogli</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera I <span class="badge-conteggio">(1 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Imperia')">Imperia</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera L <span class="badge-conteggio">(8 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('La Porta delle Cinque Terre - Bonassola')">La Porta delle Cinque Terre - Bonassola</a></li>
+              <li><a href="#" onclick="collegaLocalita('La Porta delle Cinque Terre - Framura')">La Porta delle Cinque Terre - Framura</a></li>
+              <li><a href="#" onclick="collegaLocalita('La Porta delle Cinque Terre - Levanto')">La Porta delle Cinque Terre - Levanto</a></li>
+              <li><a href="#" onclick="collegaLocalita('La Spezia')">La Spezia</a></li>
+              <li><a href="#" onclick="collegaLocalita('Laigueglia')">Laigueglia</a></li>
+              <li><a href="#" onclick="collegaLocalita('Lavagna')">Lavagna</a></li>
+              <li><a href="#" onclick="collegaLocalita('Lerici - Tellaro')">Lerici - Tellaro</a></li>
+              <li><a href="#" onclick="collegaLocalita('Loano e Pietra Ligure')">Loano e Pietra Ligure</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera M <span class="badge-conteggio">(3 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Millesimo')">Millesimo</a></li>
+              <li><a href="#" onclick="collegaLocalita('Moneglia')">Moneglia</a></li>
+              <li><a href="#" onclick="collegaLocalita('Montemarcello-Magra')">Montemarcello-Magra</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera N <span class="badge-conteggio">(1 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Noli e Spotorno')">Noli e Spotorno</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera P <span class="badge-conteggio">(18 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Parco del Beigua - I Borghi')">Parco del Beigua - I Borghi</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco del Beigua - I Sentieri')">Parco del Beigua - I Sentieri</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco dell\'Antola - I Borghi')">Parco dell'Antola - I Borghi</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco dell\'Antola - I Sentieri')">Parco dell'Antola - I Sentieri</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco dell\'Aveto - I Borghi')">Parco dell'Aveto - I Borghi</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco dell\'Aveto - I Sentieri')">Parco dell'Aveto - I Sentieri</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco delle Alpi Liguri - I Borghi')">Parco delle Alpi Liguri - I Borghi</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco delle Alpi Liguri - I Sentieri')">Parco delle Alpi Liguri - I Sentieri</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco delle Cinque Terre - I Sentieri del Parco')">Parco delle Cinque Terre - I Sentieri del Parco</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco delle Cinque Terre - Manarola e Riomaggiore')">Parco delle Cinque Terre - Manarola e Riomaggiore</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco delle Cinque Terre - Monterosso')">Parco delle Cinque Terre - Monterosso</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco delle Cinque Terre - Vernazza e Corniglia')">Parco delle Cinque Terre - Vernazza e Corniglia</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco di Bric Tana')">Parco di Bric Tana</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco di Piana Crixia')">Parco di Piana Crixia</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco di Portofino - Area Marina')">Parco di Portofino - Area Marina</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco di Portofino - Il Borgo')">Parco di Portofino - Il Borgo</a></li>
+              <li><a href="#" onclick="collegaLocalita('Parco di Portofino - il Parco e i Sentieri')">Parco di Portofino - il Parco e i Sentieri</a></li>
+              <li><a href="#" onclick="collegaLocalita('PortoVenere')">PortoVenere</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera R <span class="badge-conteggio">(1 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Rapallo')">Rapallo</a></li>
+            </ul>
+          </li>
+
+          <li class="voce-lettera" role="none">
+            <button class="bottone-lettera" role="menuitem" aria-haspopup="true" aria-expanded="false">
+              Lettera S <span class="badge-conteggio">(6 località)</span> <span class="icona-stato">▸</span>
+            </button>
+            <ul class="menu-localita-accanto" role="menu">
+              <li><a href="#" onclick="collegaLocalita('Sanremo')">Sanremo</a></li>
+              <li><a href="#" onclick="collegaLocalita('Santa Margherita Ligure')">Santa Margherita Ligure</a></li>
+              <li><a href="#" onclick="collegaLocalita('Sarzana-Luni')">Sarzana-Luni</a></li>
+              <li><a href="#" onclick="collegaLocalita('Savona')">Savona</a></li>
+              <li><a href="#" onclick="collegaLocalita('Seborga e Ospedaletti')">Seborga e Ospedaletti</a></li>
+              <li><a href="#" onclick="collegaLocalita('Sestri Levante')">Sestri Levante</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+    <div id="sezione-esperienze" class="sezione">
+      <h1>Esperienze in Liguria</h1>
+      
+      <div class="barra-filtri">
+        <div class="gruppo-filtro">
+          <label for="filtro-localita">Località</label>
+          <select id="filtro-localita">
+            <option value="tutte">Tutte le località</option>
+            <option value="Genova Città">Genova Città</option>
+            <option value="Parco delle Cinque Terre - I Sentieri del Parco">Parco delle Cinque Terre - I Sentieri del Parco</option>
+            <option value="Alassio">Alassio</option>
+            <option value="Badalucco">Badalucco</option>
+            <option value="Dolceacqua e Val Nervia">Dolceacqua e Val Nervia</option>
+            <option value="PortoVenere">PortoVenere</option>
+            <option value="Bergeggi">Bergeggi</option>
+            <option value="Diano Marina">Diano Marina</option>
+            <option value="Golfo Paradiso - Camogli">Golfo Paradiso - Camogli</option>
+            <option value="Albenga">Albenga</option>
+            <option value="Albissole">Albissole</option>
+            <option value="Andora">Andora</option>
+            <option value="Arenzano e Cogoleto">Arenzano e Cogoleto</option>
+            <option value="Bordighera">Bordighera</option>
+            <option value="Brugnato - Pignone">Brugnato - Pignone</option>
+            <option value="Cairo Montenotte e Val Bormida">Cairo Montenotte e Val Bormida</option>
+            <option value="Castelnuovo Magra">Castelnuovo Magra</option>
+            <option value="Castelvecchio di R.B. e Valle Arroscia">Castelvecchio di R.B. e Valle Arroscia</option>
+            <option value="Celle">Celle</option>
+            <option value="Cervo">Cervo</option>
+            <option value="Chiavari">Chiavari</option>
+            <option value="Dolcedo e Valli dell'Olio">Dolcedo e Valli dell'Olio</option>
+            <option value="Finale Ligure e Finalborgo">Finale Ligure e Finalborgo</option>
+            <option value="Golfo Paradiso - Bogliasco, Pieve, Sori, Recco">Golfo Paradiso - Bogliasco, Pieve, Sori, Recco</option>
+            <option value="Golfo Paradiso - San Fruttuoso di Camogli">Golfo Paradiso - San Fruttuoso di Camogli</option>
+            <option value="Imperia">Imperia</option>
+            <option value="La Porta delle Cinque Terre - Bonassola">La Porta delle Cinque Terre - Bonassola</option>
+            <option value="La Porta delle Cinque Terre - Framura">La Porta delle Cinque Terre - Framura</option>
+            <option value="La Porta delle Cinque Terre - Levanto">La Porta delle Cinque Terre - Levanto</option>
+            <option value="La Spezia">La Spezia</option>
+            <option value="Laigueglia">Laigueglia</option>
+            <option value="Lavagna">Lavagna</option>
+            <option value="Lerici - Tellaro">Lerici - Tellaro</option>
+            <option value="Loano e Pietra Ligure">Loano e Pietra Ligure</option>
+            <option value="Millesimo">Millesimo</option>
+            <option value="Moneglia">Moneglia</option>
+            <option value="Montemarcello-Magra">Montemarcello-Magra</option>
+            <option value="Noli e Spotorno">Noli e Spotorno</option>
+            <option value="Parco del Beigua - I Borghi">Parco del Beigua - I Borghi</option>
+            <option value="Parco del Beigua - I Sentieri">Parco del Beigua - I Sentieri</option>
+            <option value="Parco dell'Antola - I Borghi">Parco dell'Antola - I Borghi</option>
+            <option value="Parco dell'Antola - I Sentieri">Parco dell'Antola - I Sentieri</option>
+            <option value="Parco dell'Aveto - I Borghi">Parco dell'Aveto - I Borghi</option>
+            <option value="Parco dell'Aveto - I Sentieri">Parco dell'Aveto - I Sentieri</option>
+            <option value="Parco delle Alpi Liguri - I Borghi">Parco delle Alpi Liguri - I Borghi</option>
+            <option value="Parco delle Alpi Liguri - I Sentieri">Parco delle Alpi Liguri - I Sentieri</option>
+            <option value="Parco delle Cinque Terre - Manarola e Riomaggiore">Parco delle Cinque Terre - Manarola e Riomaggiore</option>
+            <option value="Parco delle Cinque Terre - Monterosso">Parco delle Cinque Terre - Monterosso</option>
+            <option value="Parco delle Cinque Terre - Vernazza e Corniglia">Parco delle Cinque Terre - Vernazza e Corniglia</option>
+            <option value="Parco di Bric Tana">Parco di Bric Tana</option>
+            <option value="Parco di Piana Crixia">Parco di Piana Crixia</option>
+            <option value="Parco di Portofino - Area Marina">Parco di Portofino - Area Marina</option>
+            <option value="Parco di Portofino - Il Borgo">Parco di Portofino - Il Borgo</option>
+            <option value="Parco di Portofino - il Parco e i Sentieri">Parco di Portofino - il Parco e i Sentieri</option>
+            <option value="Rapallo">Rapallo</option>
+            <option value="Sanremo">Sanremo</option>
+            <option value="Santa Margherita Ligure">Santa Margherita Ligure</option>
+            <option value="Sarzana-Luni">Sarzana-Luni</option>
+            <option value="Savona">Savona</option>
+            <option value="Seborga e Ospedaletti">Seborga e Ospedaletti</option>
+            <option value="Sestri Levante">Sestri Levante</option>
+          </select>
+        </div>
+        <div class="gruppo-filtro">
+          <label for="filtro-prezzo">Prezzo Massimo (€)</label>
+          <input type="number" id="filtro-prezzo" placeholder="Es. 50">
+        </div>
+        <button class="btn-filtra" onclick="applicaFiltri()">Filtra</button>
+      </div>
+
+      <div id="contenitore-esperienze" class="griglia-esperienze">
+         </div>
+    </div>
+
+  </div>
+
+  <script src="corretto.js"></script>
+</body>
+</html>

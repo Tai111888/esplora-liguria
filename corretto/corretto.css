@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+  background-attachment: fixed;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- BARRA DI NAVIGAZIONE --- */
+.navbar {
+  background: linear-gradient(90deg, #ff7e5f 0%, #feb47b 100%);
+  padding: 18px 40px;
+  display: flex;
+  gap: 15px;
+  box-shadow: 0 4px 20px rgba(255, 126, 95, 0.25);
+  border-bottom: 2px solid #ff6a4d;
+}
+.nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 50px; 
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+.nav-link.attivo {
+  background-color: #ffffff;
+  color: #ff6a4d;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- CONTENUTO PRINCIPALE --- */
+.contenitore {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 24px;
+}
+.sezione {
+  display: none;
+}
+.sezione.attiva {
+  display: block;
+  animation: slideUp 0.4s ease-out;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #1e3a8a; 
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+p {
+  color: #475569;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 35px;
+}
+
+/* --- LISTA ALFABETICA --- */
+.regione-localita-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 360px;
+}
+.lista-lettere-principale {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(30, 58, 138, 0.1);
+  border-radius: 20px;
+  overflow: visible; 
+}
+.voce-lettera {
+  position: relative;
+  border-bottom: 1px solid #f1f5f9;
+}
+.voce-lettera:last-child { border-bottom: none; }
+.bottone-lettera {
+  width: 100%;
+  padding: 18px 24px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #1e3a8a;
+  transition: all 0.25s ease;
+}
+.badge-conteggio {
+  font-size: 13px;
+  color: #0284c7; 
+  background-color: #e0f2fe;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.icona-stato {
+  color: #ff7e5f;
+  font-size: 18px;
+}
+
+.menu-localita-accanto {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 5px 15px 35px rgba(30, 58, 138, 0.15);
+}
+.menu-localita-accanto a {
+  display: block;
+  padding: 14px 24px;
+  color: #334155;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #f8fafc;
+  transition: all 0.25s ease;
+}
+.menu-localita-accanto a:hover {
+  background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 100%);
+  color: #ff6a4d;
+  padding-left: 32px;
+}
+
+/* --- VERSIONE PC DESKTOP (Risolto il blocco di focus del mouse) --- */
+@media (min-width: 769px) {
+  .voce-lettera:hover .bottone-lettera {
+    background: linear-gradient(90deg, #e0f2fe 0%, #bae6fd 100%);
+    color: #0369a1;
+  }
+  
+  .menu-localita-accanto {
+    display: none;
+    position: absolute;
+    top: -10px;
+    left: 100%;
+    width: 380px;
+    z-index: 100;
+    max-height: 480px;
+    overflow-y: auto;
+    border-left: 15px solid transparent; 
+    background-clip: padding-box; 
+  }
+  
+  .voce-lettera:hover .menu-localita-accanto {
+    display: block;
+    animation: fadeInMenu 0.2s ease-out;
+  }
+}
+
+@keyframes fadeInMenu {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* --- MOBILE SMARTPHONE --- */
+@media (max-width: 768px) {
+  .regione-localita-container { max-width: 100%; }
+  .menu-localita-accanto {
+    display: none;
+    background-color: #f8fafc;
+    padding-left: 15px;
+    border-top: 1px solid #edf2f7;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .bottone-lettera.attivo {
+    background-color: #e0f2fe;
+    color: #0369a1;
+  }
+  .navbar { padding: 12px; justify-content: space-around; }
+  .barra-filtri { flex-direction: column; align-items: stretch; gap: 16px; }
+  .gruppo-filtro select, .gruppo-filtro input { min-width: 100%; }
+}
+
+/* --- BARRA FILTRI --- */
+.barra-filtri {
+  background-color: #ffffff;
+  padding: 26px;
+  border-radius: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+  margin-bottom: 45px;
+  box-shadow: 0 10px 30px rgba(30, 58, 138, 0.05);
+}
+.gruppo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gruppo-filtro label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+.gruppo-filtro select, .gruppo-filtro input {
+  padding: 14px 18px;
+  font-size: 15px;
+  color: #0f172a;
+  background-color: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  min-width: 260px;
+  outline: none;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+.gruppo-filtro select:focus, .gruppo-filtro input:focus {
+  border-color: #ff7e5f;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px #ffedd5;
+}
+.btn-filtra {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  padding: 16px 36px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  transition: all 0.25s ease;
+}
+.btn-filtra:hover {
+  transform: translateY(-2px);
+}
+
+/* --- GRID SCHEDE ESPERIENZE --- */
+.griglia-esperienze {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+.scheda-esperienza {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(30, 58, 138, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.scheda-esperienza:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(30, 58, 138, 0.12);
+}
+.scheda-esperienza h3 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+.scheda-esperienza p {
+  font-size: 14px;
+  color: #475569;
+  margin: 0 0 20px 0;
+  line-height: 1.6;
+}
+.info-tag {
+  font-size: 13px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 100%);
+  color: #ff6a4d;
+  padding: 8px 16px;
+  border-radius: 30px;
+}
+.prezzo-tag {
+  font-size: 24px;
+  font-weight: 800;
+  color: #10b981;
+  margin-top: 20px;
+  text-align: right;
+}
+.nessun-risultato {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #64748b;
+  font-size: 16px;
+  padding: 40px;
+}
+
+/* --- FORM INTEGRATO DI INVIO NELLE CARD --- */
+.form-richiesta-scheda {
+  margin-top: 22px;
+  border-top: 2px dashed #f1f5f9;
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.form-richiesta-scheda .input-email {
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.25s ease;
+}
+.form-richiesta-scheda .input-email:focus {
+  border-color: #ff7e5f;
+  background-color: #ffffff;
+}
+.form-richiesta-scheda .btn-invia-richiesta {
+  background: linear-gradient(135deg, #ff7e5f 0%, #ff6a4d 100%);
+  color: white;
+  border: none;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 126, 95, 0.2);
+  transition: all 0.25s ease;
+}
+.form-richiesta-scheda .btn-invia-richiesta:hover {
+  box-shadow: 0 6px 20px rgba(255, 126, 95, 0.35);
+}
+.form-richiesta-scheda .btn-invia-richiesta:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+  box-shadow: none;
+}
